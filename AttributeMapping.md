@@ -34,3 +34,13 @@ public class Person
 }
 ```
 
+The following attributes can be applied to properties in your model:
+
+[Table("TableName")] - This is the same as the TableName property in a custom class mapper.  Specify a DB table name, and that's what we'll use for all the SQL statements we generate.
+
+[Column("Nm")] - same as the column mapper's "column" property:  sets the DB name of the column to which this property is bound.
+
+[Key(KeyType)] - Indicates one or more fields which makeup the table's primary key.  The system will assume your Key is of KeyType.Identity unless you specify a different KeyType in the attribute constructor.
+
+[ReadOnly(true)] - Properties decorated with ReadOnly(true) are only used for selects and are excluded from inserts and updates. This would be useful for fields like CreatedDate where the database generates the date on insert and you never want to modify it.
+
