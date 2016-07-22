@@ -31,7 +31,7 @@ Note that this configuration needs to be done before you create/use your IDBConn
 
 That is the approach we are showing in the code below (where we declare a factory that uses a SQLLite dialect and then access all of our IDBConnection objects from that factory).  Note that the sample factory below is creating+opening the connection which may not be appropriate if you aren't keeping the code inside your using statement simple.
 
-### 1.  Declare/Code your factory object
+### 1.  Create a ConnectionFactory object.
 
 ```c#
 public interface IDBContextFactory {
@@ -50,15 +50,24 @@ public class SQLLiteDbContext : IDBContextFactory {
 }
 ```
 
-### 2.  Create your factory object (eg - as a singleton inside of your DI pipeline in startup.cs
+### 2.  Create your factory object
 
 ```c#
+
+//eg - here's code to create your factory object inside of your ASP.Net startup.cs file
+public void ConfigureServices(IServiceCollection services)
+{
+	...
+	services.AddSingleton<IDBContextFactory>(new SQLLiteDbContext());
+}
 
 ```
 
 ### 3.  Use your factory to generate IDBConnections 
 
 ```c#
+
+// (code here assumes you've passed your factory as a variable called _myFactory)
 using (IDBConnection cn = new _myFactory.GetConnection())
 {
     cn.Open();
