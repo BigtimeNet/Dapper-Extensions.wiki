@@ -70,9 +70,7 @@ public void ConfigureServices(IServiceCollection services)
 // (code here assumes you've passed your factory as a variable called _myFactory)
 using (IDBConnection cn = new _myFactory.GetConnection())
 {
-    cn.Open();
     int personId = 1;
     Person person = cn.Get<Person>(personId);	
-    cn.Close();
 }
 ```
