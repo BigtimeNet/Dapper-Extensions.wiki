@@ -23,7 +23,7 @@ You will also need to include the latest version of [Dapper](https://github.com/
 
 Once the extensions are added to your project, you can reference any of them by simply adding a using DapperExtensions; statement to the top of your class file.  For examples of what the extensions can do, take a look at the [wiki home page](https://github.com/BigtimeNet/Dapper-Extensions/wiki).
 
-**Basic Configuration**
+## Basic Configuration
 
 The extensions use SQLServer dialect by default, but you can switch to support for another DB dialect by configuring the extensions in your program's startup.  
 
