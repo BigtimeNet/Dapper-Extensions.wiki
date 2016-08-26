@@ -103,7 +103,7 @@ using (IDBConnection cn = new SqlConnection(_connectionString))
 {
     cn.Open();
     int personId = 1;
-    Person person = _connection.Get<Person>(personId);
+    Person person = cn.Get<Person>(personId);
     person.LastName = "Baz";
     cn.Update(person);
 }
@@ -116,7 +116,7 @@ using (IDBConnection cn = new SqlConnection(_connectionString))
 using (IDBConnection cn = new SqlConnection(_connectionString))
 {
     cn.Open();
-    Person person = _connection.Get<Person>(1);
+    Person person = cn.Get<Person>(1);
     cn.Delete(person);
 }
 ```
